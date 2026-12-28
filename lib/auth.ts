@@ -27,6 +27,9 @@ export const {
             GithubProvider({
                 clientId: process.env.AUTH_GITHUB_ID!,
                 clientSecret: process.env.AUTH_GITHUB_SECRET!,
+                // GitHub 的 OAuth 回调会携带 iss 参数（RFC 9207），而当前版本的 next-auth 未内置
+                // GitHub 的 issuer，不显式指定会导致 iss 校验失败、无法登录
+                issuer: "https://github.com/login/oauth",
             }),
             CredentialsProvider({
                 name: "credentials",
